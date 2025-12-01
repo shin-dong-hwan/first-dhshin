@@ -1,37 +1,378 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-
-  <script src="https://kit.fontawesome.com/2d32a629b.js" crossorigin="anonymous">
-  </script>
-
-  <title>Nav bar </title>
+  <script src="https://kit.fontawesome.com/2d32a629b.js" crossorigin="anonymous"></script>
+  <title>NK Smart EMS Admin 포털 설계</title>
 </head>
 
 <body>
-  Hello Dream
-  sdfdsfdsfgdfssd
-  dfg
-  <nav class="navbar">
-    <div class="navbar__logo">
-
+  <header class="top-header">
+    <div class="brand">
+      <img src="image/1.jpg" alt="NK Smart EMS" class="logo" />
+      <div class="brand__text">
+        <span class="brand__title">NK Smart EMS</span>
+        <span class="brand__subtitle">Admin</span>
+      </div>
     </div>
-
-    <div class="navbar__menu">
-
+    <div class="header-actions">
+      <div class="customer-search">
+        <label for="customerSelect">고객사</label>
+        <select id="customerSelect">
+          <option>전체 고객사</option>
+          <option>가상 고객사 A</option>
+          <option>가상 고객사 B</option>
+        </select>
+        <input type="search" placeholder="고객사 검색" />
+      </div>
+      <div class="user-block">
+        <span class="user-role">시스템 관리자</span>
+        <span class="user-name"><i class="fa-solid fa-circle-user"></i> 홍길동</span>
+        <button class="icon-button">
+          <i class="fa-regular fa-bell"></i>
+          <span class="badge">12</span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <div class="navbar__links">
+  <div class="layout">
+    <aside class="sidebar">
+      <nav>
+        <h3>메인 메뉴</h3>
+        <ul>
+          <li class="active"><i class="fa-solid fa-gauge"></i> 대시보드</li>
+          <li><i class="fa-solid fa-bolt"></i> 전기안전 9종</li>
+          <li><i class="fa-solid fa-chart-column"></i> 피크전력</li>
+          <li><i class="fa-solid fa-recycle"></i> 낭비전력</li>
+          <li><i class="fa-solid fa-solar-panel"></i> 태양광 모니터링</li>
+          <li><i class="fa-solid fa-message"></i> 알림·문자발생내용</li>
+          <li><i class="fa-solid fa-wifi"></i> 통신·장비 상태</li>
+          <li><i class="fa-solid fa-gear"></i> 설정</li>
+        </ul>
+      </nav>
+      <div class="helper-text">PC에서는 좌측 메뉴 고정, 모바일에서는 햄버거로 열고 닫는 구조.</div>
+    </aside>
 
-    </div>
+    <main class="content">
+      <section class="intro">
+        <div class="section-header">
+          <h1>역할/권한 구조</h1>
+          <p>관리자 포털에서 각 사용자 역할의 권한과 대표 화면 구성을 요약합니다.</p>
+        </div>
+        <div class="card-grid" data-draggable-cards>
+          <article class="card" data-draggable-item>
+            <header><span class="pill">시스템 관리자</span></header>
+            <ul>
+              <li>전체 고객사 목록/추가/중지, 건물·층·분전반·SID 구조 관리</li>
+              <li>알림 임계값 템플릿, 공통 리포트/대시보드 배포</li>
+              <li>통신/게이트웨이 상태 전체 모니터링</li>
+            </ul>
+            <div class="card-footer">대표 화면: 플랫폼 전체 요약, 고객사 리스트</div>
+          </article>
+          <article class="card" data-draggable-item>
+            <header><span class="pill pill--blue">수요기업 관리자</span></header>
+            <ul>
+              <li>자사 자원 조회, 사용자 계정 생성/권한 부여</li>
+              <li>알림 기준·근무시간·상시전원 설정, 점검/조치 이력 승인</li>
+            </ul>
+            <div class="card-footer">대표 화면: 우리 회사 통합 모니터링</div>
+          </article>
+          <article class="card" data-draggable-item>
+            <header><span class="pill pill--green">일반 사용자</span></header>
+            <ul>
+              <li>담당 구역 실시간 상태 확인 및 알림 확인</li>
+              <li>점검 체크리스트 작성, 사진 업로드, 기본 조치 기록</li>
+            </ul>
+            <div class="card-footer">대표 화면: 담당 구역 상태 + 체크리스트</div>
+          </article>
+        </div>
+      </section>
 
-  </nav>
+      <section class="layout-guide">
+        <div class="section-header">
+          <h2>관리자 포털 레이아웃</h2>
+          <p>공통 상단 헤더, 좌측 네비게이션, 주요 섹션 구조를 정리했습니다.</p>
+        </div>
+        <div class="card" data-draggable-item>
+          <div class="two-col">
+            <div>
+              <h4>상단 헤더</h4>
+              <ul>
+                <li>좌측: 로고 + 서비스명</li>
+                <li>우측: 고객사 드롭다운/검색(시스템 관리자), 로그인 사용자/역할, 알림 종 아이콘</li>
+              </ul>
+            </div>
+            <div>
+              <h4>좌측 네비게이션</h4>
+              <ul>
+                <li>대시보드, 전기안전9종, 피크전력, 낭비전력, 태양광, 알림·문자, 통신·장비, 설정</li>
+                <li>PC 고정 / 모바일 햄버거 토글</li>
+                <li>카드 드래그: <code>data-draggable-cards</code> + <code>data-draggable-item</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
 
+      <section class="monitoring">
+        <div class="section-header">
+          <h2>실시간 총괄 모니터링</h2>
+          <p>필터바, 요약 KPI, 주요 카드 그룹 구성.</p>
+        </div>
+        <div class="filter-bar">
+          <button>고객사</button>
+          <button>건물</button>
+          <button>층</button>
+          <button>분전반</button>
+          <button class="ghost">기간: 오늘 / 7일 / 30일</button>
+        </div>
+        <div class="card-grid kpi" data-draggable-cards>
+          <article class="card" data-draggable-item>
+            <h3>전체 모니터링 사이트</h3>
+            <div class="kpi-value">128</div>
+            <p>위험 8 · 주의 14 · 통신 끊김 3</p>
+          </article>
+          <article class="card" data-draggable-item>
+            <h3>전기안전 9종 알림(오늘)</h3>
+            <div class="kpi-value">36</div>
+            <p>접근금지 5 · 주의 12</p>
+          </article>
+          <article class="card" data-draggable-item>
+            <h3>피크전력 경고 사이트</h3>
+            <div class="kpi-value">11</div>
+            <p>계약전력 대비 예측 초과</p>
+          </article>
+          <article class="card" data-draggable-item>
+            <h3>낭비전력 상시전원 의심</h3>
+            <div class="kpi-value">24</div>
+            <p>상시전원 후보 회로</p>
+          </article>
+          <article class="card" data-draggable-item>
+            <h3>태양광 발전량(오늘)</h3>
+            <div class="kpi-value">3.4 MWh</div>
+            <p>전일 대비 +12%</p>
+          </article>
+          <article class="card" data-draggable-item>
+            <h3>통신 끊김 사이트</h3>
+            <div class="kpi-value">3</div>
+            <p>게이트웨이/RTU/센서</p>
+          </article>
+        </div>
+
+        <div class="card-grid" data-draggable-cards>
+          <article class="card wide" data-draggable-item>
+            <header class="card-title">위험 순 Top N</header>
+            <table class="simple-table">
+              <thead>
+                <tr>
+                  <th>건물</th>
+                  <th>층</th>
+                  <th>분전반</th>
+                  <th>SID</th>
+                  <th>레벨</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>본사동</td>
+                  <td>B1</td>
+                  <td>LV-01</td>
+                  <td>SID-104</td>
+                  <td><span class="pill pill--danger">접근금지</span></td>
+                </tr>
+                <tr>
+                  <td>2공장</td>
+                  <td>3F</td>
+                  <td>LV-05</td>
+                  <td>SID-320</td>
+                  <td><span class="pill pill--warn">주의</span></td>
+                </tr>
+                <tr>
+                  <td>물류센터</td>
+                  <td>1F</td>
+                  <td>MDP-02</td>
+                  <td>SID-044</td>
+                  <td><span class="pill pill--offline">통신 끊김</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+          <article class="card" data-draggable-item>
+            <header class="card-title">시간대별 발생 히트맵</header>
+            <div class="heatmap">
+              <div class="heatmap-row">
+                <span>전기안전9종</span>
+                <div class="heatmap-bar">
+                  <span class="heat heat--high"></span>
+                  <span class="heat heat--mid"></span>
+                  <span class="heat"></span>
+                  <span class="heat heat--low"></span>
+                </div>
+              </div>
+              <div class="heatmap-row">
+                <span>피크</span>
+                <div class="heatmap-bar">
+                  <span class="heat"></span>
+                  <span class="heat heat--mid"></span>
+                  <span class="heat heat--high"></span>
+                  <span class="heat heat--mid"></span>
+                </div>
+              </div>
+              <div class="heatmap-row">
+                <span>낭비</span>
+                <div class="heatmap-bar">
+                  <span class="heat heat--low"></span>
+                  <span class="heat"></span>
+                  <span class="heat heat--mid"></span>
+                  <span class="heat heat--high"></span>
+                </div>
+              </div>
+              <div class="heatmap-row">
+                <span>통신</span>
+                <div class="heatmap-bar">
+                  <span class="heat heat--high"></span>
+                  <span class="heat"></span>
+                  <span class="heat heat--low"></span>
+                  <span class="heat"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-draggable-item>
+            <header class="card-title">태양광/피크 타임라인</header>
+            <div class="timeline">
+              <div class="timeline-row">
+                <span class="dot dot--solar"></span> 태양광 발전량 kW
+              </div>
+              <div class="timeline-row">
+                <span class="dot dot--peak"></span> 실시간 부하 vs 계약전력
+              </div>
+              <div class="timeline-row">
+                <span class="dot dot--baseline"></span> 목표/예측 기준선</div>
+              <p class="muted">라인/영역 그래프로 실시간 추세 표시</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="tabs">
+        <div class="section-header">
+          <h2>기능별 상세 탭</h2>
+          <p>전기안전 9종, 피크전력, 낭비전력, 태양광, 알림·문자, 통신·장비 상태 세부 레이아웃.</p>
+        </div>
+        <div class="tab-grid" data-draggable-cards>
+          <article class="card" data-draggable-item>
+            <header class="card-title">전기안전 9종</header>
+            <ul>
+              <li>필터: 건물/층/분전반/SID/기간</li>
+              <li>좌측: 분전반 위험 리스트(히트맵 리스트 패턴)</li>
+              <li>우측: 선택 회로 실시간 값 카드 + 1/6/24시간 트렌드</li>
+            </ul>
+          </article>
+          <article class="card" data-draggable-item>
+            <header class="card-title">피크전력</header>
+            <ul>
+              <li>계약전력 vs 실제 최대수요 그래프</li>
+              <li>15분 피크 히스토리 + Top N 기여 회로</li>
+              <li>최대수요제어장치 연계 상태 표시</li>
+            </ul>
+          </article>
+          <article class="card" data-draggable-item>
+            <header class="card-title">낭비전력</header>
+            <ul>
+              <li>출근前/근무/퇴근後 구간 토글 + 상시전원 체크</li>
+              <li>회로별 24시간 패턴, 상시전원 후보 테이블 편집</li>
+            </ul>
+          </article>
+          <article class="card" data-draggable-item>
+            <header class="card-title">태양광 모니터링</header>
+            <ul>
+              <li>금일 발전량/예상/손실률, 인버터 상태</li>
+              <li>발전량 vs 부하 vs 계통수전 그래프</li>
+              <li>태양광 알림(절연저항 저하, 누설전류 등)</li>
+            </ul>
+          </article>
+          <article class="card" data-draggable-item>
+            <header class="card-title">알림·문자발생내용</header>
+            <ul>
+              <li>시간/위치/카테고리/심각도/수신대상/처리상태 테이블</li>
+              <li>알림 클릭 → 우측 패널에서 점검/조치 이력, 담당자 배정/메모/사진/완료 체크</li>
+            </ul>
+          </article>
+          <article class="card" data-draggable-item>
+            <header class="card-title">통신·장비 상태</header>
+            <ul>
+              <li>사이트/게이트웨이/RTU/SID 모듈 목록 + 마지막 통신시간, RSSI</li>
+              <li>펌웨어 버전, 통신 끊김 10분 초과 경고</li>
+              <li>시스템 관리자는 전체 / 수요기업은 자사만</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="alerts">
+        <div class="section-header">
+          <h2>알림 흐름</h2>
+          <p>이상 감지부터 라우팅, UI 표현까지 한눈에 보여줍니다.</p>
+        </div>
+        <div class="card flow" data-draggable-item>
+          <div class="flow-row">
+            <div class="flow-step">
+              <h4>이상 감지 트리거</h4>
+              <p>전기안전 임계값, 피크 초과, 낭비 상시전원, 태양광 설비, 통신 끊김</p>
+            </div>
+            <div class="flow-step">
+              <h4>알림 라우팅</h4>
+              <p>시스템 관리자: 전체 이벤트 / 수요기업: 자사 / 일반 사용자: 담당 구역</p>
+            </div>
+            <div class="flow-step">
+              <h4>UI 표현</h4>
+              <p>상단 종 뱃지, 알림·문자 탭 필터링, 기능 탭 하이라이트</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mobile">
+        <div class="section-header">
+          <h2>모바일 UX 전략</h2>
+          <p>담당자가 바로 액션할 수 있는 최소 UI.</p>
+        </div>
+        <div class="card" data-draggable-item>
+          <div class="two-col">
+            <div>
+              <h4>기본 구조</h4>
+              <ul>
+                <li>상단: 회사명 + 건물 선택</li>
+                <li>중간: 오늘 해야 할 일(미처리 알림/위험 회로/통신 끊김)</li>
+                <li>하단 탭바: 홈 · 전기안전 · 피크/낭비 · 태양광 · 알림</li>
+              </ul>
+            </div>
+            <div>
+              <h4>카드/표 UX</h4>
+              <ul>
+                <li>nk-dashboard.css 기반 단일 컬럼 카드 자동 정렬</li>
+                <li>테이블은 핵심 2~3컬럼 우선 노출, 나머지는 행 펼치기/모달</li>
+                <li>알림 → 현장 점검 체크리스트로 연결(사진/메모/상태 업데이트)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="next-step">
+        <div class="section-header">
+          <h2>구현 메모</h2>
+          <p>기존 전기안전 데모 스타일(nk-dashboard.css/js)을 모든 관리자 페이지에 포함하여 카드 드래그, 테이블 정렬, 모바일 대응을 일관되게 사용합니다.</p>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 
 </html>
